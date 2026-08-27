@@ -1,0 +1,532 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Keterampilan Dasar Mengajar — Microteaching</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600;700&family=Space+Grotesk:wght@400;500;600;700&family=Work+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --board:#1f3b33;
+    --board-2:#254539;
+    --board-3:#2c5346;
+    --chalk:#f4efe1;
+    --chalk-dim:#c9c2ae;
+    --tray:#e9e2cf;
+    --yellow:#eab64e;
+    --yellow-ink:#5c3f0a;
+    --coral:#e2775a;
+    --coral-ink:#5c2412;
+    --ink:#241f18;
+    --ink-soft:#4a4335;
+    --line: rgba(244,239,225,0.16);
+  }
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0;
+    background:var(--tray);
+    color:var(--ink);
+    font-family:'Work Sans', sans-serif;
+    -webkit-font-smoothing:antialiased;
+  }
+  .board-bg{
+    background:
+      radial-gradient(ellipse at 20% 10%, rgba(255,255,255,0.03), transparent 40%),
+      radial-gradient(ellipse at 80% 80%, rgba(255,255,255,0.02), transparent 45%),
+      var(--board);
+    color:var(--chalk);
+    position:relative;
+  }
+  .frame{
+    border:10px solid #7a5236;
+    border-image: linear-gradient(180deg,#8a6242,#5c3f28) 1;
+    box-shadow: inset 0 0 40px rgba(0,0,0,0.35);
+  }
+  h1,h2,h3{margin:0;font-weight:600;}
+  .hand{font-family:'Caveat',cursive;}
+  .label{
+    font-family:'Space Grotesk',sans-serif;
+    text-transform:uppercase;
+    letter-spacing:.14em;
+    font-size:12px;
+  }
+  .wrap{max-width:1120px;margin:0 auto;padding:0 28px;}
+
+  /* HEADER */
+  header.board-bg.frame{padding:52px 0 40px;}
+  .eyebrow{color:var(--yellow);opacity:.9;margin-bottom:14px;}
+  .title{
+    font-size:clamp(44px,7vw,76px);
+    line-height:.95;
+    color:var(--chalk);
+    text-shadow: 0 0 1px rgba(244,239,225,0.35), 0 0 18px rgba(244,239,225,0.06);
+  }
+  .subtitle{
+    font-family:'Space Grotesk',sans-serif;
+    font-size:15px;
+    color:var(--chalk-dim);
+    margin-top:16px;
+    max-width:560px;
+    line-height:1.6;
+  }
+  .meta-row{
+    display:flex;flex-wrap:wrap;gap:10px;margin-top:26px;
+  }
+  .chip{
+    font-family:'Space Grotesk',sans-serif;
+    font-size:12px;letter-spacing:.06em;text-transform:uppercase;
+    border:1px solid var(--line);
+    color:var(--chalk-dim);
+    padding:7px 14px;border-radius:999px;
+  }
+  .chalk-tray{
+    display:flex;gap:10px;margin-top:34px;
+  }
+  .stick{width:46px;height:11px;border-radius:5px;box-shadow: inset 0 -2px 3px rgba(0,0,0,0.25), 0 1px 2px rgba(0,0,0,0.4);}
+  .stick.c1{background:var(--chalk);}
+  .stick.c2{background:var(--yellow);}
+  .stick.c3{background:var(--coral);}
+
+  /* TWIN CARDS: what/how to teach */
+  .pillars{
+    display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:38px;
+  }
+  .pillar{
+    border:1px solid var(--line);
+    border-radius:4px;
+    padding:20px 22px;
+    background:rgba(244,239,225,0.03);
+  }
+  .pillar .num{
+    font-family:'Space Grotesk',sans-serif;
+    font-size:12px;color:var(--yellow);letter-spacing:.1em;
+  }
+  .pillar h3{
+    font-family:'Caveat',cursive;font-size:30px;color:var(--chalk);margin-top:6px;font-weight:600;
+  }
+  .pillar p{font-size:14px;color:var(--chalk-dim);line-height:1.6;margin:8px 0 0;}
+
+  /* NAV / APP SECTION */
+  .app-section{padding:56px 0 20px;}
+  .app-head{margin-bottom:28px;}
+  .app-head .label{color:var(--coral-ink);}
+  .app-head h2{font-size:28px;color:var(--ink);margin-top:8px;}
+
+  .app-grid{
+    display:grid;grid-template-columns:300px 1fr;gap:22px;align-items:start;
+  }
+  .skill-list{
+    display:flex;flex-direction:column;gap:6px;
+    background:#fff;border:1px solid #ddd4b8;border-radius:10px;padding:10px;
+  }
+  .skill-item{
+    display:flex;align-items:center;gap:12px;
+    padding:12px 12px;border-radius:8px;cursor:pointer;
+    border:1px solid transparent;
+    transition:background .15s ease, border-color .15s ease;
+  }
+  .skill-item:hover{background:#faf6e8;}
+  .skill-item.active{
+    background:#fbf1d6;
+    border-color:var(--yellow);
+  }
+  .skill-item .idx{
+    font-family:'Space Grotesk',sans-serif;
+    font-weight:600;font-size:13px;color:var(--yellow-ink);
+    width:26px;height:26px;border-radius:50%;
+    display:flex;align-items:center;justify-content:center;
+    background:var(--yellow);flex:none;
+  }
+  .skill-item .name{
+    font-size:14.5px;font-weight:500;color:var(--ink);line-height:1.3;
+  }
+
+  .content-card{
+    background:#fff;border:1px solid #ddd4b8;border-radius:10px;
+    padding:32px 34px;min-height:420px;
+  }
+  .content-card .kicker{color:var(--coral-ink);}
+  .content-card h2.skill-title{
+    font-size:30px;margin-top:8px;color:var(--ink);
+  }
+  .content-card .def{
+    margin-top:14px;font-size:15.5px;line-height:1.75;color:var(--ink-soft);
+    border-left:3px solid var(--yellow);padding-left:16px;
+  }
+  .section-block{margin-top:26px;}
+  .section-block h4{
+    font-family:'Space Grotesk',sans-serif;font-size:13px;text-transform:uppercase;
+    letter-spacing:.08em;color:var(--yellow-ink);margin-bottom:12px;
+  }
+  .point-list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:10px;}
+  .point-list li{
+    display:flex;gap:10px;font-size:14.5px;line-height:1.6;color:var(--ink);
+  }
+  .point-list li::before{
+    content:"";flex:none;margin-top:7px;width:7px;height:7px;border-radius:50%;background:var(--coral);
+  }
+  .grid-cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px;}
+  .mini-card{
+    border:1px solid #e6ded0;border-radius:8px;padding:14px 15px;background:#fdfbf3;
+  }
+  .mini-card b{display:block;font-size:14px;color:var(--ink);margin-bottom:4px;}
+  .mini-card span{font-size:13px;color:var(--ink-soft);line-height:1.5;}
+
+  /* REFLECTION */
+  .reflect-section{padding:60px 0;}
+  .reflect-section .app-head h2{color:var(--ink);}
+  .reflect-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px;}
+  .reflect-card{
+    background:#fff;border:1px solid #ddd4b8;border-radius:10px;padding:20px 22px;
+  }
+  .reflect-card p.q{font-size:14.5px;font-weight:500;color:var(--ink);margin:0 0 10px;line-height:1.5;}
+  .reflect-card textarea{
+    width:100%;min-height:76px;resize:vertical;
+    border:1px solid #ddd4b8;border-radius:6px;padding:10px 12px;
+    font-family:'Work Sans',sans-serif;font-size:13.5px;color:var(--ink);
+    background:#fdfbf3;
+  }
+  .reflect-card textarea:focus{outline:2px solid var(--yellow);outline-offset:1px;}
+  .save-row{display:flex;align-items:center;gap:12px;margin-top:22px;}
+  .save-btn{
+    font-family:'Space Grotesk',sans-serif;font-size:13px;letter-spacing:.05em;
+    background:var(--board);color:var(--chalk);border:none;padding:12px 22px;
+    border-radius:6px;cursor:pointer;
+  }
+  .save-btn:hover{background:var(--board-2);}
+  .save-note{font-size:13px;color:var(--ink-soft);}
+
+  /* QUOTE FOOTER */
+  footer.board-bg.frame{padding:56px 0 44px;}
+  .quote-wrap{display:flex;align-items:center;gap:26px;flex-wrap:wrap;}
+  .emblem{
+    width:64px;height:64px;border-radius:50%;
+    border:2px solid var(--yellow);
+    display:flex;align-items:center;justify-content:center;flex:none;
+  }
+  .emblem svg{width:32px;height:32px;stroke:var(--yellow);}
+  blockquote{
+    margin:0;font-family:'Caveat',cursive;font-size:clamp(28px,4vw,42px);
+    color:var(--chalk);line-height:1.25;font-weight:600;
+  }
+  .cite{margin-top:10px;font-family:'Space Grotesk',sans-serif;font-size:13px;color:var(--yellow);letter-spacing:.05em;}
+  .foot-meta{margin-top:34px;font-size:12px;color:var(--chalk-dim);font-family:'Space Grotesk',sans-serif;letter-spacing:.04em;}
+
+  @media (max-width:840px){
+    .app-grid{grid-template-columns:1fr;}
+    .skill-list{flex-direction:row;overflow-x:auto;}
+    .skill-item{flex:none;}
+    .skill-item .name{white-space:nowrap;}
+    .pillars,.reflect-grid{grid-template-columns:1fr;}
+    .content-card{padding:24px 20px;}
+  }
+</style>
+</head>
+<body>
+
+<header class="board-bg frame">
+  <div class="wrap">
+    <div class="eyebrow label">Microteaching · Pembelajaran mikro</div>
+    <h1 class="title hand">Keterampilan Dasar<br>Mengajar</h1>
+    <p class="subtitle">Delapan keterampilan inti yang menjadi bekal utama guru dalam melaksanakan tugas profesionalnya di depan kelas — dari membuka pelajaran hingga membimbing kelompok kecil dan perorangan.</p>
+    <div class="meta-row">
+      <span class="chip">8 keterampilan</span>
+      <span class="chip">Konsep LPTK — Alma, dkk., 2009</span>
+      <span class="chip">Materi: Yurizka Sari</span>
+    </div>
+    <div class="chalk-tray" aria-hidden="true">
+      <div class="stick c1"></div><div class="stick c2"></div><div class="stick c3"></div>
+    </div>
+
+    <div class="pillars">
+      <div class="pillar">
+        <div class="num">01 — What to teach</div>
+        <h3>Menguasai materi</h3>
+        <p>Guru harus menguasai materi atau bahan ajar yang akan diajarkan sebelum berdiri di depan kelas.</p>
+      </div>
+      <div class="pillar">
+        <div class="num">02 — How to teach</div>
+        <h3>Menguasai metodologi</h3>
+        <p>Guru harus menguasai metodologi atau cara untuk membelajarkan materi tersebut kepada peserta didik.</p>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main>
+  <section class="app-section">
+    <div class="wrap">
+      <div class="app-head">
+        <div class="label">Jelajahi</div>
+        <h2>Delapan keterampilan dasar mengajar</h2>
+      </div>
+
+      <div class="app-grid">
+        <nav class="skill-list" id="skillList" aria-label="Daftar keterampilan"></nav>
+        <article class="content-card" id="contentCard"></article>
+      </div>
+    </div>
+  </section>
+
+  <section class="reflect-section">
+    <div class="wrap">
+      <div class="app-head">
+        <div class="label">Sebelum praktik</div>
+        <h2>Jurnal refleksi calon guru</h2>
+      </div>
+      <div class="reflect-grid" id="reflectGrid"></div>
+      <div class="save-row">
+        <button class="save-btn" id="saveBtn">Simpan refleksi</button>
+        <span class="save-note" id="saveNote">Jawabanmu tersimpan selama sesi ini berlangsung.</span>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="board-bg frame">
+  <div class="wrap">
+    <div class="quote-wrap">
+      <div class="emblem" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M12 3l9 4.5-9 4.5-9-4.5L12 3z"></path>
+          <path d="M6 10.2V15c0 1.5 2.7 3 6 3s6-1.5 6-3v-4.8"></path>
+        </svg>
+      </div>
+      <div>
+        <blockquote>&ldquo;Setiap orang menjadi guru, setiap rumah menjadi sekolah.&rdquo;</blockquote>
+        <div class="cite">— Ki Hadjar Dewantara</div>
+      </div>
+    </div>
+    <div class="foot-meta">Keterampilan Dasar Mengajar · Ringkasan materi microteaching untuk latihan mengajar</div>
+  </div>
+</footer>
+
+<script>
+const skills = [
+  {
+    title:"Keterampilan Membuka dan Menutup Pelajaran",
+    short:"Membuka & menutup",
+    def:"Kegiatan yang dilakukan guru untuk menciptakan suasana siap mental dan menimbulkan perhatian peserta didik agar terpusat pada hal-hal yang akan dipelajari.",
+    sections:[
+      {h:"Tujuan", type:"list", items:[
+        "Menimbulkan minat dan perhatian peserta didik terhadap pelajaran yang akan dibicarakan",
+        "Menyiapkan mental peserta didik agar siap memasuki persoalan yang akan dibicarakan",
+        "Memungkinkan peserta didik mengetahui tingkat keberhasilan dalam pelajaran",
+        "Agar peserta didik mengetahui batas-batas tugasnya yang akan dikerjakan"
+      ]},
+      {h:"Prinsip", type:"list", items:[
+        "Membuka pelajaran harus memberi makna kepada peserta didik dengan cara-cara yang relevan dengan tujuan dan bahan yang disampaikan",
+        "Hubungan antara pendahuluan, inti pengajaran, dan tugas tindak lanjut harus tampak jelas dan logis",
+        "Menggunakan apersepsi — mengenalkan pokok pelajaran dengan menghubungkannya pada pengetahuan yang sudah diketahui peserta didik"
+      ]}
+    ]
+  },
+  {
+    title:"Keterampilan Bertanya",
+    short:"Bertanya",
+    def:"Suatu kalimat yang diungkapkan guru dan ditujukan kepada siswa yang diharapkan akan dijawabnya, dengan tujuan agar siswa belajar, memperoleh pengetahuan, dan meningkatkan kemampuan berpikir.",
+    sections:[
+      {h:"Tujuan", type:"list", items:[
+        "Menimbulkan rasa keingintahuan peserta didik",
+        "Merangsang fungsi berpikir",
+        "Mengembangkan keterampilan berpikir",
+        "Memfokuskan perhatian siswa",
+        "Mendiagnosis kesulitan belajar siswa",
+        "Mengkomunikasikan harapan guru kepada siswa",
+        "Merangsang diskusi dan memperlihatkan perhatian pada gagasan siswa"
+      ]},
+      {h:"Jenis pertanyaan", type:"cards", items:[
+        {t:"Langsung", d:"Ditujukan kepada salah satu peserta didik"},
+        {t:"Umum & terbuka", d:"Ditujukan kepada seluruh kelas"},
+        {t:"Retorik", d:"Tidak menghendaki jawaban"},
+        {t:"Faktual", d:"Untuk menggali fakta dan informasi"},
+        {t:"Diarahkan kembali", d:"Dikembalikan kepada peserta didik atas pertanyaan peserta didik lain"}
+      ]}
+    ]
+  },
+  {
+    title:"Keterampilan Memberi Penguatan",
+    short:"Memberi penguatan",
+    def:"Tindakan atau respon terhadap suatu bentuk perilaku yang dapat mendorong munculnya peningkatan kualitas tingkah laku tersebut di saat yang lain.",
+    sections:[
+      {h:"Tujuan", type:"list", items:[
+        "Menimbulkan perhatian peserta didik",
+        "Membangkitkan motivasi belajar peserta didik",
+        "Menumbuhkan kemampuan berinisiatif secara pribadi",
+        "Merangsang peserta didik berpikir yang baik",
+        "Mengembalikan dan mengubah sikap negatif peserta dalam belajar ke arah perilaku yang mendukung belajar"
+      ]},
+      {h:"Jenis-jenis penguatan", type:"cards", items:[
+        {t:"Penguatan verbal", d:"Diungkapkan lewat kata-kata"},
+        {t:"Penguatan gestural", d:"Lewat gerak-gerik atau ekspresi"},
+        {t:"Cara mendekatinya", d:"Guru mendekat ke peserta didik"},
+        {t:"Cara sambutan", d:"Melalui respons yang menyambut"},
+        {t:"Kegiatan menyenangkan", d:"Memberi kegiatan yang disukai peserta didik"},
+        {t:"Tanda atau benda", d:"Berupa simbol atau benda tertentu"}
+      ]}
+    ]
+  },
+  {
+    title:"Keterampilan Mengadakan Variasi",
+    short:"Mengadakan variasi",
+    def:"Proses perubahan dalam kegiatan pembelajaran yang bertujuan untuk meningkatkan motivasi peserta didik, serta mengurangi kejenuhan dan kebosanan.",
+    sections:[
+      {h:"3 komponen variasi", type:"cards", items:[
+        {t:"Cara mengajar guru", d:"Variasi suara, pemusatan perhatian, kesenyapan, kontak pandang & gerak, gerakan badan/mimik, perpindahan posisi guru"},
+        {t:"Penggunaan media & alat", d:"Alat yang dapat dilihat, didengar, diraba, atau kombinasi audio-visual"},
+        {t:"Pola interaksi & kegiatan", d:"Digunakan agar tidak menimbulkan kebosanan dan menghidupkan suasana kelas"}
+      ]},
+      {h:"Jenis-jenis variasi mengajar", type:"list", items:[
+        "Variasi dalam penggunaan media",
+        "Variasi dalam gaya mengajar",
+        "Variasi dalam penggunaan metode",
+        "Variasi dalam pola interaksi — menggunakan pola interaksi multi arah"
+      ]}
+    ]
+  },
+  {
+    title:"Keterampilan Menjelaskan",
+    short:"Menjelaskan",
+    def:"Keterampilan menyajikan informasi secara lisan yang diorganisasi secara sistematis untuk menunjukkan adanya hubungan antar bagian — misalnya sebab-akibat, definisi dengan contoh, atau hal yang belum diketahui.",
+    sections:[
+      {h:"Tujuan", type:"list", items:[
+        "Membimbing peserta didik memahami materi yang dipelajari",
+        "Melibatkan peserta didik untuk berpikir dengan memecahkan masalah-masalah",
+        "Memberi balikan mengenai tingkat pemahamannya, serta mengatasi kesalahpahaman mereka",
+        "Membimbing peserta didik menghayati proses penalaran serta menggunakan bukti dalam pemecahan masalah",
+        "Menolong peserta didik memahami hukum, dalil, dan prinsip-prinsip umum secara objektif dan bernalar"
+      ]},
+      {h:"Komponen", type:"cards", items:[
+        {t:"Perencanaan", d:"Menganalisis masalah, mengenali hubungan antar unsur, memahami hukum/rumus yang sesuai"},
+        {t:"Penyajian", d:"Kejelasan, penggunaan contoh & ilustrasi, pemberian tekanan, penggunaan balikan"},
+        {t:"Aspek yang diperhatikan", d:"Bahasa sederhana & jelas; bahan dikuasai lebih dulu; disimpulkan dengan contoh; ada pengecekan pemahaman lewat pertanyaan"}
+      ]}
+    ]
+  },
+  {
+    title:"Keterampilan Memimpin Kelompok Diskusi Kecil",
+    short:"Diskusi kelompok kecil",
+    def:"Diskusi kelompok adalah proses teratur yang melibatkan sekelompok orang dalam interaksi tatap muka informal dengan berbagai pengalaman atau informasi, pengambilan kesimpulan, atau pemecahan masalah.",
+    sections:[
+      {h:"Komponen", type:"list", items:[
+        "Memperjelas masalah",
+        "Menyebarkan kesempatan berpartisipasi",
+        "Pemusatan perhatian",
+        "Menganalisa pandangan peserta didik"
+      ]},
+      {h:"Hal yang harus dihindari", type:"list", items:[
+        "Melaksanakan diskusi yang tidak sesuai dengan karakteristik dan kebutuhan peserta didik",
+        "Tidak memberikan kesempatan yang cukup kepada peserta didik untuk memikirkan pemecahan masalah",
+        "Membiarkan diskusi dikuasai oleh peserta didik tertentu",
+        "Membiarkan peserta didik mengemukakan pendapat yang tidak ada kaitannya dengan topik pembicaraan",
+        "Membiarkan peserta didik tidak aktif",
+        "Tidak merumuskan hasil diskusi dan tidak membentuk tindak lanjut"
+      ]}
+    ]
+  },
+  {
+    title:"Keterampilan Mengelola Kelas",
+    short:"Mengelola kelas",
+    def:"Keterampilan guru untuk menciptakan dan memelihara kondisi belajar yang optimal, serta mengembalikannya bila terjadi gangguan dalam proses belajar mengajar.",
+    sections:[
+      {h:"Bila terjadi masalah di kelas", type:"cards", items:[
+        {t:"01 — Pencegahan", d:"Tindakan preventif sebelum masalah muncul"},
+        {t:"02 — Korektif / tindakan", d:"Menindaklanjuti gangguan yang sedang terjadi"},
+        {t:"03 — Kuratif", d:"Memulihkan kondisi belajar setelah gangguan berlalu"}
+      ]},
+      {h:"Kegiatan pengelolaan kelas", type:"list", items:[
+        "Penghentian tingkah laku peserta didik yang menyelewengkan perhatian kelas",
+        "Pemberian ganjaran bagi ketepatan waktu penyelesaian tugas peserta didik",
+        "Penetapan norma kelompok yang produktif"
+      ]}
+    ]
+  },
+  {
+    title:"Keterampilan Mengajar Kelompok Kecil dan Perorangan",
+    short:"Kelompok kecil & perorangan",
+    def:"Guru mengajar mungkin menghadapi kelompok kecil serta banyak siswa yang masing-masing diberi kesempatan belajar yang sama, baik secara kelompok maupun perorangan.",
+    sections:[
+      {h:"Dua bentuk pendekatan", type:"cards", items:[
+        {t:"Kelompok kecil", d:"Guru melayani kegiatan belajar kelompok berisi 3–5 orang, paling banyak 8 orang per kelompok"},
+        {t:"Perorangan", d:"Guru menentukan tujuan, bahan ajar, prosedur, dan waktu dengan memperhatikan perbedaan individual peserta didik"}
+      ]},
+      {h:"Tujuan pengembangan keterampilan", type:"list", items:[
+        "Keterampilan dalam pendekatan pribadi",
+        "Keterampilan dalam mengorganisasi",
+        "Keterampilan dalam membimbing belajar",
+        "Keterampilan dalam merencanakan dan melaksanakan KBM"
+      ]}
+    ]
+  }
+];
+
+const skillList = document.getElementById('skillList');
+const contentCard = document.getElementById('contentCard');
+
+function renderList(activeIdx){
+  skillList.innerHTML = skills.map((s,i)=>`
+    <div class="skill-item ${i===activeIdx?'active':''}" data-idx="${i}" tabindex="0" role="button" aria-pressed="${i===activeIdx}">
+      <span class="idx">${String(i+1).padStart(2,'0')}</span>
+      <span class="name">${s.short}</span>
+    </div>
+  `).join('');
+  skillList.querySelectorAll('.skill-item').forEach(el=>{
+    el.addEventListener('click', ()=>select(parseInt(el.dataset.idx)));
+    el.addEventListener('keydown', (e)=>{ if(e.key==='Enter' || e.key===' '){ e.preventDefault(); select(parseInt(el.dataset.idx)); } });
+  });
+}
+
+function renderContent(idx){
+  const s = skills[idx];
+  let sectionsHtml = s.sections.map(sec=>{
+    if(sec.type==='list'){
+      return `<div class="section-block"><h4>${sec.h}</h4><ul class="point-list">${sec.items.map(it=>`<li>${it}</li>`).join('')}</ul></div>`;
+    } else {
+      return `<div class="section-block"><h4>${sec.h}</h4><div class="grid-cards">${sec.items.map(it=>`<div class="mini-card"><b>${it.t}</b><span>${it.d}</span></div>`).join('')}</div></div>`;
+    }
+  }).join('');
+  contentCard.innerHTML = `
+    <div class="kicker label">Keterampilan ${String(idx+1).padStart(2,'0')} dari 08</div>
+    <h2 class="skill-title">${s.title}</h2>
+    <p class="def">${s.def}</p>
+    ${sectionsHtml}
+  `;
+}
+
+function select(idx){
+  renderList(idx);
+  renderContent(idx);
+  contentCard.scrollIntoView({block:'nearest'});
+}
+
+select(0);
+
+const reflectQuestions = [
+  "Apakah kamu sudah mulai menyusun modul ajar? Sejauh mana progresnya?",
+  "Siapa guru atau dosen yang paling kamu suka ketika sekolah atau kuliah? Beliau mengajar mata pelajaran apa?",
+  "Mengapa beliau menjadi guru favoritmu?",
+  "Kira-kira, kamu nanti mau menjadi guru yang seperti apa?",
+  "Kamu akan mengajar siswa dari Generasi Alpha — kira-kira permasalahan apa yang sering muncul?"
+];
+
+const reflectGrid = document.getElementById('reflectGrid');
+reflectGrid.innerHTML = reflectQuestions.map((q,i)=>`
+  <div class="reflect-card">
+    <p class="q">${i+1}. ${q}</p>
+    <textarea id="reflect-${i}" placeholder="Tulis jawabanmu di sini..."></textarea>
+  </div>
+`).join('');
+
+document.getElementById('saveBtn').addEventListener('click', ()=>{
+  const answered = reflectQuestions.filter((_,i)=> document.getElementById(`reflect-${i}`).value.trim().length>0).length;
+  const note = document.getElementById('saveNote');
+  note.textContent = answered === 0
+    ? "Belum ada jawaban yang diisi."
+    : `Tersimpan untuk sesi ini — ${answered} dari ${reflectQuestions.length} pertanyaan sudah dijawab.`;
+});
+</script>
+</body>
+</html>
